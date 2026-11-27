@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParentTeacher Connect</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="login-page">
+    <div class="login-box">
+        <h1>👨‍👩‍👧 ParentTeacher Connect</h1>
+        <p>Connecting Parents, Teachers & Students</p>
+
+        <form id="loginForm">
+            <input type="text" id="loginName" placeholder="Enter your name" required>
+
+            <select id="loginRole">
+                <option value="Parent">Parent</option>
+                <option value="Teacher">Teacher</option>
+                <option value="Admin">Admin</option>
+            </select>
+
+            <button type="submit">Login</button>
+        </form>
+    </div>
+</div>
+
+<!-- MAIN APPLICATION -->
+<div id="mainApp" class="hidden">
+
+    <header>
+        <h2>👨‍👩‍👧 ParentTeacher Connect</h2>
+
+        <div class="header-actions">
+            <span id="userInfo"></span>
+            <button onclick="toggleDarkMode()">🌙</button>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <nav>
+        <button onclick="showPage('dashboard')">Dashboard</button>
+        <button onclick="showPage('parents')">Parents</button>
+        <button onclick="showPage('teachers')">Teachers</button>
+        <button onclick="showPage('students')">Students</button>
+        <button onclick="showPage('messages')">Messages</button>
+        <button onclick="showPage('academic')">Academic</button>
+        <button onclick="showPage('attendance')">Attendance</button>
+        <button onclick="showPage('fees')">Fees</button>
+        <button onclick="showPage('events')">Events</button>
+        <button onclick="showPage('meetings')">Meetings</button>
+        <button onclick="showPage('homework')">Homework</button>
+        <button onclick="showPage('behavior')">Behavior</button>
+        <button onclick="showPage('gallery')">Gallery</button>
+        <button onclick="showPage('reports')">Reports</button>
+    </nav>
+
+    <main>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page">
+            <h1>Dashboard</h1>
+            <p>Welcome to ParentTeacher Connect!</p>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>Total Parents</h3>
+                    <h2 id="parentCount">0</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Total Teachers</h3>
+                    <h2 id="teacherCount">0</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Total Students</h3>
+                    <h2 id="studentCount">0</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Unread Messages</h3>
+                    <h2 id="messageCount">0</h2>
+                </div>
+            </div>
+
+            <div class="content-box">
+                <h2>Recent Updates</h2>
+                <div id="recentUpdates"></div>
+            </div>
+
+            <div class="content-box">
+                <h2>Upcoming Meetings</h2>
+                <div id="upcomingMeetings"></div>
+            </div>
+        </section>
+
+        <!-- PARENTS -->
+        <section id="parents" class="page hidden">
+            <h1>Parent Registration</h1>
+
+            <form id="parentForm" class="data-form">
+                <input id="parentName" placeholder="Parent Name" required>
+                <input id="parentEmail" type="email" placeholder="Email" required>
+                <input id="parentPhone" placeholder="Phone Number" required>
+                <input id="parentChildren" placeholder="Child Name" required>
+                <input id="parentAddress" placeholder="Address">
+                <button>Add Parent</button>
+            </form>
+
+            <input class="search" id="parentSearch" placeholder="Search parents...">
+
+            <div id="parentTable"></div>
+        </section>
+
+        <!-- TEACHERS -->
+        <section id="teachers" class="page hidden">
+            <h1>Teacher Registration</h1>
+
+            <form id="teacherForm" class="data-form">
+                <input id="teacherName" placeholder="Teacher Name" required>
+                <input id="teacherSubject" placeholder="Subject" required>
+                <input id="teacherClass" placeholder="Assigned Class" required>
+                <input id="teacherEmail" type="email" placeholder="Email" required>
+                <input id="teacherPhone" placeholder="Phone">
+                <input id="teacherAvailability" placeholder="Availability">
+                <button>Add Teacher</button>
+            </form>
+
+            <input class="search" id="teacherSearch" placeholder="Search teachers...">
+
+            <div id="teacherTable"></div>
+        </section>
+
+        <!-- STUDENTS -->
+        <section id="students" class="page hidden">
+            <h1>Student Profiles</h1>
+
+            <form id="studentForm" class="data-form">
+                <input id="studentName" placeholder="Student Name" required>
+                <input id="studentClass" placeholder="Class" required>
+                <input id="studentSection" placeholder="Section">
+                <input id="studentParent" placeholder="Parent Name">
+                <input id="studentTeacher" placeholder="Teacher Name">
+                <input id="studentEmail" type="email" placeholder="Email">
+                <button>Add Student</button>
+            </form>
+
+            <div id="studentTable"></div>
+        </section>
+
+        <!-- MESSAGES -->
+        <section id="messages" class="page hidden">
+            <h1>Messaging System</h1>
+
+            <form id="messageForm" class="data-form">
+                <input id="messageSender" placeholder="Sender" required>
+                <input id="messageReceiver" placeholder="Receiver" required>
+                <input id="messageSubject" placeholder="Subject" required>
+                <textarea id="messageBody" placeholder="Write your message" required></textarea>
+                <button>Send Message</button>
+            </form>
+
+            <div class="content-box">
+                <h2>Inbox / Outbox</h2>
+                <div id="messageTable"></div>
+            </div>
+        </section>
+
+        <!-- ACADEMIC PROGRESS -->
+        <section id="academic" class="page hidden">
+            <h1>Academic Progress</h1>
+
+            <form id="academicForm" class="data-form">
+                <input id="academicStudent" placeholder="Student Name" required>
+                <input id="academicSubject" placeholder="Subject" required>
+                <input id="academicMarks" type="number" placeholder="Marks Obtained" required>
+                <input id="academicTotal" type="number" placeholder="Total Marks" required>
+                <input id="academicGrade" placeholder="Grade">
+                <textarea id="academicFeedback" placeholder="Teacher Feedback"></textarea>
+                <button>Add Academic Record</button>
+            </form>
+
+            <div id="academicTable"></div>
+        </section>
+
+        <!-- ATTENDANCE -->
+        <section id="attendance" class="page hidden">
+            <h1>Attendance Tracking</h1>
+
+            <form id="attendanceForm" class="data-form">
+                <input id="attendanceStudent" placeholder="Student Name" required>
+                <input id="attendanceDate" type="date" required>
+
+                <select id="attendanceStatus">
+                    <option>Present</option>
+                    <option>Absent</option>
+                    <option>Late</option>
+                </select>
+
+                <button>Mark Attendance</button>
+            </form>
+
+            <div id="attendanceTable"></div>
+        </section>
+
+        <!-- FEES -->
+        <section id="fees" class="page hidden">
+            <h1>Fee Management</h1>
+
+            <form id="feeForm" class="data-form">
+                <input id="feeStudent" placeholder="Student Name" required>
+                <input id="feeType" placeholder="Fee Type" required>
+                <input id="feeAmount" type="number" placeholder="Amount" required>
+                <input id="feeDueDate" type="date" required>
+                <select id="feeStatus">
+                    <option>Pending</option>
+                    <option>Paid</option>
+                    <option>Overdue</option>
+                </select>
+                <button>Add Fee</button>
+            </form>
+
+            <div id="feeTable"></div>
+        </section>
+
+        <!-- EVENTS -->
+        <section id="events" class="page hidden">
+            <h1>Events & Announcements</h1>
+
+            <form id="eventForm" class="data-form">
+                <input id="eventTitle" placeholder="Event Title" required>
+                <input id="eventDate" type="date" required>
+                <select id="eventType">
+                    <option>Event</option>
+                    <option>Announcement</option>
+                    <option>Reminder</option>
+                </select>
+                <textarea id="eventDescription" placeholder="Description"></textarea>
+                <button>Add Event</button>
+            </form>
+
+            <div id="eventTable"></div>
+        </section>
+
+        <!-- MEETINGS -->
+        <section id="meetings" class="page hidden">
+            <h1>Meeting Scheduler</h1>
+
+            <form id="meetingForm" class="data-form">
+                <input id="meetingParent" placeholder="Parent Name" required>
+                <input id="meetingTeacher" placeholder="Teacher Name" required>
+                <input id="meetingDate" type="date" required>
+                <input id="meetingTime" type="time" required>
+                <input id="meetingAgenda" placeholder="Meeting Agenda" required>
+                <button>Schedule Meeting</button>
+            </form>
+
+            <div id="meetingTable"></div>
+        </section>
+
+        <!-- HOMEWORK -->
+        <section id="homework" class="page hidden">
+            <h1>Homework & Assignments</h1>
+
+            <form id="homeworkForm" class="data-form">
+                <input id="homeworkTitle" placeholder="Assignment Title" required>
+                <input id="homeworkSubject" placeholder="Subject" required>
+                <input id="homeworkStudent" placeholder="Student Name" required>
+                <input id="homeworkDue" type="date" required>
+                <button>Add Assignment</button>
+            </form>
+
+            <div id="homeworkTable"></div>
+        </section>
+
+        <!-- BEHAVIOR -->
+        <section id="behavior" class="page hidden">
+            <h1>Behavior Tracking</h1>
+
+            <form id="behaviorForm" class="data-form">
+                <input id="behaviorStudent" placeholder="Student Name" required>
+                <input id="behaviorDate" type="date" required>
+                <select id="behaviorCategory">
+                    <option>Positive</option>
+                    <option>Needs Attention</option>
+                    <option>Achievement</option>
+                </select>
+                <textarea id="behaviorNote" placeholder="Observation" required></textarea>
+                <button>Add Observation</button>
+            </form>
+
+            <div id="behaviorTable"></div>
+        </section>
+
+        <!-- GALLERY -->
+        <section id="gallery" class="page hidden">
+            <h1>Photo Gallery</h1>
+
+            <form id="galleryForm" class="data-form">
+                <input id="galleryTitle" placeholder="Photo Title" required>
+                <input id="galleryURL" type="url" placeholder="Image URL" required>
+                <input id="galleryDate" type="date" required>
+                <button>Add Photo</button>
+            </form>
+
+            <div id="galleryTable"></div>
+        </section>
+
+        <!-- REPORTS -->
+        <section id="reports" class="page hidden">
+            <h1>Reports</h1>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>Students</h3>
+                    <h2 id="reportStudents">0</h2>
+                </div>
+                <div class="card">
+                    <h3>Attendance Records</h3>
+                    <h2 id="reportAttendance">0</h2>
+                </div>
+                <div class="card">
+                    <h3>Paid Fees</h3>
+                    <h2 id="reportFees">0</h2>
+                </div>
+            </div>
+
+            <button onclick="exportCSV()">Export CSV</button>
+            <button onclick="window.print()">Export PDF / Print</button>
+
+            <div id="reportDetails" class="content-box"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 ParentTeacher Connect | WD-SCH-002 | DAS-SCH-002</p>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
