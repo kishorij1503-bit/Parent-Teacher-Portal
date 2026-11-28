@@ -59,15 +59,7 @@ No external database is required.
 
 ## GitHub Repository
 
-Add your repository URL here.
-
-## Live Website
-
-Add your deployed website URL here.
-
-## YouTube Demonstration
-
-Add your YouTube video URL here.
+https://github.com/kishorij1503-bit/Parent-Teacher-Portal
 
 ## Internship Task Link
 
